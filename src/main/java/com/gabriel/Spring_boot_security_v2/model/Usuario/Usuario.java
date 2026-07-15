@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
@@ -27,11 +28,15 @@ public class Usuario implements UserDetails {
     private Long id;
     private String email;
     private String senha;
-    private String role;
+    private UsuarioRole role;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of();
+        if(this.role == UsuarioRole.ADMIN) {
+            return List.of(new SimpleGrantedAuthority(("ROLE_ADMIN")), new SimpleGrantedAuthority("ROLE_USUARIO"));
+        }else {
+            return List.of(new SimpleGrantedAuthority("ROLE_USUARIO"));
+        }
     }
 
     @Override
