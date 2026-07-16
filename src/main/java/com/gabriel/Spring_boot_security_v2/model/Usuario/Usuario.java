@@ -30,6 +30,12 @@ public class Usuario implements UserDetails {
     private String senha;
     private UsuarioRole role;
 
+    public Usuario (String email, String senha, UsuarioRole role){
+        this.email = email;
+        this.senha = senha;
+        this.role = role;
+    }
+
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         if(this.role == UsuarioRole.ADMIN) {
@@ -38,7 +44,6 @@ public class Usuario implements UserDetails {
             return List.of(new SimpleGrantedAuthority("ROLE_USUARIO"));
         }
     }
-
     @Override
     public @Nullable String getPassword() {
         return senha;
